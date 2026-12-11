@@ -242,3 +242,28 @@ body::before { content: ""; position: fixed; inset: 0 auto auto 0; z-index: 20; 
   .gallery .work-card.wide,
   .gallery .work-card.square { grid-column: span 1; grid-row: span 1; min-height: 0; }
 }
+
+/* Design polish */
+/* Work cards: no duplicate label, no stray edge strip, readable text on bright photos */
+.work-card:has(.gallery-image) .placeholder-label { display: none; }
+.work-card:has(.gallery-image)::after { transform: none; background: linear-gradient(180deg, rgba(17, 17, 17, .66) 0%, rgba(17, 17, 17, .3) 50%, rgba(17, 17, 17, .08) 100%); }
+.work-card:has(.gallery-image):hover::after { transform: none; }
+.work-card h3, .work-card small { text-shadow: 0 1px 14px rgba(0, 0, 0, .35); }
+@media (min-width: 751px) {
+  .gallery .work-card:last-child { grid-column: span 2; }
+}
+
+/* Hero booking button: higher contrast */
+.hero-booking { background: var(--cream); color: var(--ink); }
+.hero-booking:hover { background: #fff; }
+
+/* Services: light background instead of heavy mid-grey */
+.services, .service { background: #ececea; }
+.service.featured { background: #ececea; }
+
+/* Mobile hero: photo sits below the copy instead of overlapping it */
+@media (max-width: 750px) {
+  .hero { min-height: 0; padding-bottom: 60px; }
+  .hero .hero-art, .hero .art-hero { position: relative; top: auto; right: auto; bottom: auto; left: auto; z-index: 1; width: 82%; height: 360px; margin: 44px 0 0 auto; opacity: 1; }
+  .hero .hero-stamp { position: static; display: block; margin-top: 26px; }
+}
