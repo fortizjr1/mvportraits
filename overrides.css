@@ -267,3 +267,18 @@ body::before { content: ""; position: fixed; inset: 0 auto auto 0; z-index: 20; 
   .hero .hero-art, .hero .art-hero { position: relative; top: auto; right: auto; bottom: auto; left: auto; z-index: 1; width: 82%; height: 360px; margin: 44px 0 0 auto; opacity: 1; }
   .hero .hero-stamp { position: static; display: block; margin-top: 26px; }
 }
+
+/* Mobile: tighter About -> Follow Along flow */
+@media (max-width: 750px) {
+  /* one booking CTA in About: hide the duplicate text link above the stats */
+  .about-copy .text-link { display: none; }
+  /* three stats on a single row */
+  .about-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .about-details span { max-width: none; font-size: 9px; }
+  .about-details strong { font-size: 22px; }
+  /* less dead space between sections */
+  #about.section-pad { padding-bottom: 48px; }
+  .instagram-feed.section-pad { padding-top: 40px; }
+  .instagram-feed .section-kicker { margin-bottom: 18px; }
+  .instagram-feed .section-head-actions { margin-top: 0; margin-bottom: 18px; }
+}
