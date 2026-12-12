@@ -39,20 +39,44 @@ const lightboxTitle = document.querySelector('#lightbox-title');
 const lightboxKicker = document.querySelector('#lightbox-kicker');
 const lightboxImage = document.querySelector('#lightbox-image');
 const lightboxClose = document.querySelector('.lightbox-close');
+const lightboxPrev = document.querySelector('.lightbox-prev');
+const lightboxNext = document.querySelector('.lightbox-next');
+let lightboxIndex = 0;
+const visibleCards = () => [...cards].filter((card) => card.style.display !== 'none');
+const showCard = (card) => {
+  const title = card.querySelector('h3')?.innerText.replace(/\s+/g, ' ').trim() || 'Selected work';
+  const kicker = card.querySelector('small')?.textContent || '';
+  const image = card.querySelector('.gallery-image');
+  if (lightboxTitle) lightboxTitle.textContent = title;
+  if (lightboxKicker) lightboxKicker.textContent = kicker;
+  if (lightboxImage && image) {
+    // Open the larger version of the photo (same file name inside /full/).
+    lightboxImage.src = new URL(image.getAttribute('src').replace('gallery/', 'gallery/full/'), document.baseURI).href;
+    lightboxImage.alt = image.alt;
+  }
+};
+const stepLightbox = (direction) => {
+  const list = visibleCards();
+  if (!list.length) return;
+  lightboxIndex = (lightboxIndex + direction + list.length) % list.length;
+  showCard(list[lightboxIndex]);
+};
 cards.forEach((card) => {
   card.setAttribute('tabindex', '0');
   card.setAttribute('role', 'button');
   const openLightbox = () => {
-    const title = card.querySelector('h3')?.textContent.replace(/\s+/g, ' ').trim() || 'Selected work';
-    const kicker = card.querySelector('small')?.textContent || '';
-    const image = card.querySelector('.gallery-image');
-    if (lightboxTitle) lightboxTitle.textContent = title;
-    if (lightboxKicker) lightboxKicker.textContent = kicker;
-    if (lightboxImage && image) { lightboxImage.src = image.src; lightboxImage.alt = image.alt; }
+    lightboxIndex = Math.max(0, visibleCards().indexOf(card));
+    showCard(card);
     if (lightbox && typeof lightbox.showModal === 'function') lightbox.showModal();
   };
   card.addEventListener('click', openLightbox);
   card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(); } });
+});
+lightboxPrev?.addEventListener('click', () => stepLightbox(-1));
+lightboxNext?.addEventListener('click', () => stepLightbox(1));
+lightbox?.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') stepLightbox(-1);
+  if (event.key === 'ArrowRight') stepLightbox(1);
 });
 lightboxClose?.addEventListener('click', () => lightbox?.close());
 lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });

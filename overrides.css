@@ -282,3 +282,11 @@ body::before { content: ""; position: fixed; inset: 0 auto auto 0; z-index: 20; 
   .instagram-feed .section-kicker { margin-bottom: 18px; }
   .instagram-feed .section-head-actions { margin-top: 0; margin-bottom: 18px; }
 }
+
+/* Lightbox prev/next */
+.lightbox { position: fixed; }
+.lightbox-art { position: relative; }
+.lightbox-nav { position: absolute; z-index: 2; top: 40%; width: 42px; height: 42px; border: 1px solid rgba(244, 244, 242, .7); border-radius: 50%; background: rgba(17, 17, 17, .55); color: #f4f4f2; font: 18px var(--sans); cursor: pointer; transition: background .2s; }
+.lightbox-nav:hover { background: #111; }
+.lightbox-prev { left: 14px; }
+.lightbox-next { right: 14px; }
