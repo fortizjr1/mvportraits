@@ -1,10 +1,27 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
-menuToggle?.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
+const siteHeader = document.querySelector('.site-header');
+const menuLabel = menuToggle?.querySelector('.menu-label');
+const menuIcon = menuToggle?.querySelector('.menu-icon');
+const setMenu = (open) => {
+  if (!nav || !menuToggle) return;
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+  if (menuIcon) menuIcon.textContent = open ? '×' : '↗';
+};
+menuToggle?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) { setMenu(false); menuToggle.focus(); }
 });
-document.querySelectorAll('.site-nav a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
+window.matchMedia('(min-width: 751px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+
+// Keep the header reachable on mobile: it gets a solid background once the page is scrolled.
+const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 40);
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 
 const filters = document.querySelectorAll('.filter');
 const cards = document.querySelectorAll('.work-card');

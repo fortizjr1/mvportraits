@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=4" />
-    <link rel="stylesheet" href="overrides.css?v=4" />
-    <script defer src="script.js?v=4"></script>
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="overrides.css?v=5" />
+    <script defer src="script.js?v=5"></script>
     <script src="https://elfsightcdn.com/platform.js" async></script>
     <script type="application/ld+json">
       {
@@ -56,9 +56,22 @@
     </aside>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="MV Portraits home"><img class="brand-logo" src="logo.svg" alt="MV Portraits logo" /><i>Portraits</i></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>↗</span></button>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-label">Menu</span> <span class="menu-icon" aria-hidden="true">↗</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="https://tidycal.com/tidycalmv" target="_blank" rel="noreferrer">Book</a><a href="#contact">Contact</a>
+        <a href="#work"><i class="nav-num">01</i><span class="nav-label">Work</span></a>
+        <a href="#services"><i class="nav-num">02</i><span class="nav-label">Services</span></a>
+        <a href="#about"><i class="nav-num">03</i><span class="nav-label">About</span></a>
+        <a href="https://tidycal.com/tidycalmv" target="_blank" rel="noreferrer"><i class="nav-num">04</i><span class="nav-label">Book</span></a>
+        <a href="#contact"><i class="nav-num">05</i><span class="nav-label">Contact</span></a>
+        <div class="nav-extra">
+          <a class="nav-cta" href="https://tidycal.com/tidycalmv" target="_blank" rel="noreferrer">Book a session <span>↗</span></a>
+          <div class="nav-contact">
+            <a href="tel:+15107104048">510 · 710 · 4048</a>
+            <a href="mailto:hello@mvportraits.com">hello@mvportraits.com</a>
+            <a href="https://www.instagram.com/mvstudios_/" target="_blank" rel="noreferrer">@mvstudios_ ↗</a>
+          </div>
+          <p class="nav-note">San Francisco Bay Area · USA &amp; worldwide</p>
+        </div>
       </nav>
     </header>
 
