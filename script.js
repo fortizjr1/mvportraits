@@ -41,13 +41,18 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const mobileBooking = document.querySelector('.mobile-booking-cta');
 const heroSection = document.querySelector('.hero');
+const siteFooter = document.querySelector('.site-footer');
 const updateMobileBooking = () => {
   if (!mobileBooking || !heroSection) return;
-  const visible = heroSection.getBoundingClientRect().bottom <= 0;
+  // Show after the hero; hide again once the footer reaches the bottom of the screen.
+  const pastHero = heroSection.getBoundingClientRect().bottom <= 0;
+  const atFooter = siteFooter ? siteFooter.getBoundingClientRect().top <= window.innerHeight : false;
+  const visible = pastHero && !atFooter;
   mobileBooking.classList.toggle('is-visible', visible);
   mobileBooking.setAttribute('aria-hidden', String(!visible));
 };
 window.addEventListener('scroll', updateMobileBooking, { passive: true });
+window.addEventListener('resize', updateMobileBooking);
 updateMobileBooking();
 
 // Lightweight gallery preview. Replace the placeholder art with final image sources later.
