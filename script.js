@@ -10,6 +10,8 @@ const setMenu = (open) => {
   menuToggle.setAttribute('aria-expanded', String(open));
   if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
   if (menuIcon) menuIcon.textContent = open ? '×' : '↗';
+  document.querySelectorAll('main, .site-footer, .mobile-booking-cta, .section-rail').forEach((el) => { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+  if (open) nav.querySelector('a')?.focus({ preventScroll: true });
 };
 menuToggle?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
@@ -47,7 +49,9 @@ const updateMobileBooking = () => {
   // Show after the hero; hide again once the footer reaches the bottom of the screen.
   const pastHero = heroSection.getBoundingClientRect().bottom <= 0;
   const atFooter = siteFooter ? siteFooter.getBoundingClientRect().top <= window.innerHeight : false;
-  const visible = pastHero && !atFooter;
+  const contactSection = document.getElementById('contact');
+  const atContact = contactSection ? contactSection.getBoundingClientRect().top <= window.innerHeight * 0.75 : false;
+  const visible = pastHero && !atFooter && !atContact;
   mobileBooking.classList.toggle('is-visible', visible);
   mobileBooking.setAttribute('aria-hidden', String(!visible));
 };
@@ -71,6 +75,8 @@ const showCard = (card) => {
   const image = card.querySelector('.gallery-image');
   if (lightboxTitle) lightboxTitle.textContent = title;
   if (lightboxKicker) lightboxKicker.textContent = kicker;
+  const lightboxCount = document.querySelector('#lightbox-count');
+  if (lightboxCount) { const list = visibleCards(); const at = list.indexOf(card); lightboxCount.textContent = at >= 0 ? `${at + 1} / ${list.length}` : ''; }
   if (lightboxImage && image) {
     // Open the larger version of the photo (same file name inside /full/).
     lightboxImage.src = new URL(image.getAttribute('src').replace('gallery/', 'gallery/full/'), document.baseURI).href;
@@ -149,4 +155,13 @@ if (!reducedMotion) {
       progressFrame = 0;
     });
   }, { passive: true });
+}
+
+// If the Instagram widget is blocked or slow, show a plain link instead of an empty band.
+const igWidget = document.querySelector('#instagram [class*="elfsight-app-"]');
+const igFallback = document.querySelector('.instagram-fallback');
+if (igWidget && igFallback) {
+  setTimeout(() => {
+    if (!igWidget.children.length) { igFallback.hidden = false; igWidget.style.minHeight = '0'; }
+  }, 5000);
 }
