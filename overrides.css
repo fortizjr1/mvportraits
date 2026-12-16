@@ -338,3 +338,76 @@ body::before { content: ""; position: fixed; inset: 0 auto auto 0; z-index: 20; 
 @media (prefers-reduced-motion: reduce) {
   .site-nav.open, .site-nav.open > a, .site-nav.open .nav-extra { animation: none; opacity: 1; transform: none; }
 }
+
+/* ===== Critique pass: photos, conversion, legibility ===== */
+
+/* 1. Work cards: captions at the bottom, faces stay clear */
+.work-card { justify-content: flex-end; }
+.work-card:has(.gallery-image)::after { background: linear-gradient(0deg, rgba(17, 17, 17, .64) 0%, rgba(17, 17, 17, .28) 34%, rgba(17, 17, 17, 0) 62%); }
+.work-card small { font-size: 11px; }
+.work-card:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+@media (min-width: 751px) {
+  .gallery .work-card:last-child { grid-column: span 1; }
+  .gallery .work-card:nth-child(7) { grid-column: span 2; }
+  .gallery .work-card:nth-child(7) .gallery-image { object-position: center 62%; }
+}
+
+/* 2. Booking: one primary style per background */
+.contact .button { background: var(--cream); color: var(--ink); }
+.contact .button:hover { background: #fff; }
+.contact-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.cta-note { margin: 0; max-width: 270px; color: rgba(244, 244, 242, .75); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; text-align: right; }
+html { scroll-padding-top: 72px; }
+.hero-booking, .section-booking, .button, .nav-cta { font-size: 12px; }
+@media (min-width: 751px) {
+  .site-header { position: fixed; z-index: 30; }
+  .site-nav a[href*="tidycal"] { padding: 9px 14px; border: 1px solid currentColor; }
+  .site-header.is-scrolled { mix-blend-mode: normal; background: rgba(17, 17, 17, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding-top: 16px; padding-bottom: 16px; }
+  .site-header.is-scrolled .brand, .site-header.is-scrolled .site-nav a { color: var(--cream); }
+  .site-header.is-scrolled .site-nav a[href*="tidycal"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .hero-stamp { right: auto; left: 10vw; bottom: 30px; }
+}
+
+/* 3. Trust: lightbox booking + counter, Instagram fallback */
+.lightbox-copy small { color: #55534f; }
+.lightbox-copy small + small { margin-left: 10px; }
+.lightbox-book { margin-top: 18px; }
+.instagram-fallback { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; padding: 28px 0 8px; }
+.instagram-fallback[hidden] { display: none; }
+.instagram-fallback p { margin: 0; font-size: 18px; }
+
+/* 4. Legibility: contrast, size, focus */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.hero :focus-visible, .contact :focus-visible, .site-footer :focus-visible, .site-header :focus-visible, .site-nav.open :focus-visible { outline-color: var(--cream); }
+.section-kicker { color: #4a4a48; font-size: 12px; }
+.section-kicker span { opacity: .75; }
+.contact .section-kicker, .hero .section-kicker { color: #a1a1a1; }
+.intro h2 em, .about-copy h2 em { color: #6b6b6b; }
+.gallery-note { opacity: .8; font-size: 12px; }
+.service .service-no, .service.featured .service-no { color: rgba(17, 17, 17, .72); }
+.about-portrait figcaption { color: rgba(17, 17, 17, .72); font-size: 11px; }
+.about-details span { font-size: 11px; color: rgba(17, 17, 17, .72); }
+.filter { font-size: 12px; }
+.site-nav a, .site-footer a { font-size: 12px; }
+.section-rail-title { color: rgba(17, 17, 17, .7); font-size: 10px; }
+.section-rail a span { font-size: 10px; }
+.contact-links small { font-size: 11px; }
+.site-footer p { font-size: 11px; }
+
+@media (max-width: 750px) {
+  .hero-stamp { font-size: 11px; }
+  .about-details span { font-size: 10px; }
+  .filter { min-height: 44px; }
+  .menu-toggle { min-height: 44px; }
+  .contact-cta { align-items: stretch; }
+  .cta-note { max-width: none; text-align: left; }
+  /* bigger touch areas without changing how links look */
+  .service a, .text-link, .site-footer a { position: relative; }
+  .service a::before, .text-link::before, .site-footer a::before { content: ""; position: absolute; inset: -14px -6px; }
+  /* mobile menu: fix padding override, readable contact links */
+  .site-nav .nav-extra a.nav-cta { padding: 17px 18px; }
+  .site-nav .nav-extra .nav-contact { flex-direction: column; gap: 0; }
+  .site-nav .nav-extra .nav-contact a { padding: 12px 0; font-size: 13px; opacity: 1; }
+  .site-nav .nav-num { color: rgba(244, 244, 242, .68); }
+  .nav-note { color: rgba(244, 244, 242, .65); font-size: 11px; }
+}
