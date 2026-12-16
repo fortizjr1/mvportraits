@@ -411,3 +411,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .site-nav .nav-num { color: rgba(244, 244, 242, .68); }
   .nav-note { color: rgba(244, 244, 242, .65); font-size: 11px; }
 }
+
+/* Fixed header: keep it simple so iPhone Safari keeps it pinned while scrolling.
+   No blend-mode toggling, no backdrop blur, no transform on the skip link. */
+.site-header { position: fixed; top: 0; left: 0; right: 0; width: auto; mix-blend-mode: normal; transition: none; }
+.site-header.is-scrolled { background: rgba(17, 17, 17, .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.skip-link { transform: none; top: -80px; transition: none; }
+.skip-link:focus { top: 12px; }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+@media (max-width: 750px) {
+  .site-header, .site-header.is-scrolled { background: #111; transition: none; }
+  .site-header:has(.site-nav.open), .site-header.is-scrolled:has(.site-nav.open) { background: transparent; }
+  .grain { display: none; }
+}
